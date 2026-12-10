@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m=0 the interval from 1 to m is empty and the product is one. Its constant coefficient counts the empty overpartition.",
+      "clause": "overpartition-product",
+      "conclusion": "The coefficient at degree m of the full product equals the coefficient of the displayed finite truncation since every k greater than m contributes only its constant term in that degree range.",
+      "definitions": "For a part size k, the factor is 1 plus two choices at each positive multiplicity, one for each possible mark on its first occurrence. Lean uses the product of 1+X^k and the inverse of 1−X^k.",
+      "dependencies": "The factor uses formal power series multiplication and inversion over the rationals. Replacing the formal variable q with Lean X preserves the coefficients.",
+      "hypotheses": "Part sizes start at one. This makes 1−X^k a formal power series unit with constant coefficient one and makes the infinite product meaningful degree by degree.",
+      "nonvacuity": "Every nonnegative degree has a well-defined rational coefficient after a finite truncation, including the degree-zero coefficient used in G.",
+      "quantifiers": "The coefficient definition pbar takes each natural index m, including zero. Its finite product runs over the natural k with 1 ≤ k ≤ m.",
+      "scope_and_credit": "OEIS NAME and EXAMPLE identify overpartitions through A219430 and A015128. The frozen manuscript supplies the equivalent Euler product for that counting function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The term n=0 contributes one. The n=1 term uses pbar(1) and has degree one, as the first nonconstant term of OEIS EXAMPLE.",
+      "clause": "square-series-and-unit",
+      "conclusion": "The Lean constructor gives the displayed coefficient sequence and constant term one, providing the formal unit used in the logarithmic derivative.",
+      "definitions": "G is the rational formal power series with coefficient pbar(n²) at x^n. The exponent of x is n and the square occurs inside pbar.",
+      "dependencies": "This clause uses pbar and PowerSeries.mk. Invertibility follows from the constant term criterion in the formal power series ring.",
+      "hypotheses": "The constant term of pbar at its zero index is one by the empty product. Thus the denominator G has invertible constant term over the rationals.",
+      "nonvacuity": "The series has constant coefficient one, so its formal inverse exists. A unit condition is supplied by the definition for every evaluation of the target.",
+      "quantifiers": "The coefficient index n runs over all natural numbers in PowerSeries.mk, including n=0. The sampled index in pbar is exactly n squared.",
+      "scope_and_credit": "OEIS A219431 EXAMPLE gives exp(L) with constant term one and coefficient A219430(n)=A015128(n²). The freeze uses precisely that sampling map.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factor x makes the constant coefficient zero, and OEIS offset (1,1) starts the sequence at m=1.",
+      "clause": "normalized-logarithmic-coefficient",
+      "conclusion": "OEIS gives exp(L)=G and lists a(m)/m as the degree m coefficient of L. Multiplying the formal derivative of L by x yields a(m) as the degree m coefficient of xG′/G.",
+      "definitions": "Lean computes X times the formal derivative of G times G inverse over the rationals. Taking coeff m selects the coefficient of x^m.",
+      "dependencies": "This clause uses the square series and its formal inverse, formal differentiation over ℚ, and coefficient extraction at the same index m.",
+      "hypotheses": "The formula uses G(0)=1, which follows from the preceding definition and makes division by G meaningful in the formal series ring.",
+      "nonvacuity": "The coefficient is defined at every positive degree from the unit G, including degree one where the source gives 2.",
+      "quantifiers": "The power series logarithmic derivative is defined in all degrees. The source sequence a(m) uses coefficients only at positive natural indices.",
+      "scope_and_credit": "The normalization by x is supported by OEIS EXAMPLE and by PROG line 308, which multiplies the coefficient of the formal logarithm by the index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier starts at m=1, includes m=2, and excludes m=0 in agreement with the sequence offset.",
+      "clause": "positive-indices-and-integrality",
+      "conclusion": "Each guarded coefficient must be integral and its single integer value must satisfy the congruence for the parity of m.",
+      "definitions": "The equality compares the rational coefficient of logDerivative with the canonical rational image of the integer z. The same z is used by both parity implications.",
+      "dependencies": "The clause refers to the normalized logarithmic derivative and the injective cast from integers to rationals.",
+      "hypotheses": "The positive-index guard is the only outer hypothesis. In particular, integrality of the coefficient is a proof obligation of the target.",
+      "nonvacuity": "The guard is inhabited at m=1 and m=2, so both kinds of index occur. The equality to the coefficient constrains the witness uniquely.",
+      "quantifiers": "The proposition quantifies universally over natural m under the guard 1 ≤ m. For each such m it requires an existential integer witness z.",
+      "scope_and_credit": "The frozen manuscript states integrality explicitly. OEIS presents an integer sequence and states integer congruences, while the fixed TrureTuring claim separately supplies the witness for every degree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 this branch requires residue 2 at m=1. It covers all subsequent positive odd degrees without an upper bound.",
+      "clause": "odd-index-congruence",
+      "conclusion": "The implication goes from odd degree to residue 2 modulo 4, matching the first congruence in the original COMMENTS.",
+      "definitions": "The predicate Odd is applied to the degree m, and the congruence is between its integer coefficient witness z and 2 modulo 4.",
+      "dependencies": "This implication uses the coefficient equality and the usual odd-degree parametrization. Lean expresses modular equality on the integer witness.",
+      "hypotheses": "The outer guard is m≥1 and this branch assumes Odd m. The coefficient value is fixed by the equality in the same existential clause.",
+      "nonvacuity": "The odd guard is realized already at m=1. The source example gives a(1)=2, consistent with the first case of the universal obligation.",
+      "quantifiers": "The branch covers every positive odd natural m. These are exactly 2n+1 for integer n≥0, so it also covers the first odd index.",
+      "scope_and_credit": "This is the first residue in Hanna’s OEIS A219431 conjecture as quoted in COMMENTS. The later fixed TrureTuring theorem proves it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first even index is m=2 at n=1. Degree zero lies outside the proposition by the offset-one convention.",
+      "clause": "even-index-congruence",
+      "conclusion": "The implication goes from even degree to residue zero modulo four, matching the second congruence in the original COMMENTS.",
+      "definitions": "The predicate Even is applied to the degree m, and the integer congruence requires the same coefficient witness z to have residue zero modulo four.",
+      "dependencies": "This branch uses the coefficient equality, ordinary even-degree parametrization and integer modular equality at modulus four.",
+      "hypotheses": "This branch assumes Even m inside the universal guard m≥1. The two together supply m≥2 for the even case.",
+      "nonvacuity": "The even guard is realized already at m=2. The source example gives a(2)=24, consistent with that instance of the universal obligation.",
+      "quantifiers": "The branch covers every positive even natural m. These are exactly 2n for integer n≥1, the parametrization in both publication languages.",
+      "scope_and_credit": "This is the second residue in Hanna’s OEIS A219431 conjecture. Modulo eight and arbitrary positive-square sampling are separate archive topics.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "abf847344862c72307806ddfa8c12a85d2c9a184ff31d4ba1b90130fef341744",
+  "repository": "lean4human/L4H-20261210-111025-E0AC-HannaA219431OverpartitionLogDerivativeModFour",
+  "reviewer_operation": "site-review-r0dH_wr6-JpV4Oxp-DrT9bE7JqgCZVeOgaiqFYnKu68",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A219431 COMMENTS gives a single conjecture with an odd and an even clause. NAME, OFFSET (1,1), EXAMPLE and PROG identify the square-indexed series and the normalization by x. The frozen manuscript states those two clauses and integrality at every positive degree. The six exact anchors account for the product, G and its constant term, the normalized derivative, the guarded integer witness, and both implications from index parity to the prescribed residue. The two separate topics in the TrureTuring archive have their own locators and lie outside the original conjecture.",
+  "source_digest": "789747bebcc8d855966adb06367d9c8096c353e76de4e3b7a4f2b6ee1803b063",
+  "target_id": "proposition"
+}

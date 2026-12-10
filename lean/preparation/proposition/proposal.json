@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\overline p(m)$ be the number of overpartitions of $m$, where the first occurrence of each distinct positive part may be overlined. Equivalently, it is the coefficient\n$$\\overline p(m)=[q^m]\\prod_{k\\ge 1}\\frac{1+q^k}{1-q^k}.$$",
+      "id": "overpartition-product",
+      "lean_fragment": "noncomputable def HannaA219431.pbar (m : ℕ) : ℚ :=\n  coeff m (∏ k ∈ Finset.Icc 1 m, (1 + X ^ k) * ((1 : PowerSeries ℚ) - X ^ k)⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$G(x)=\\sum_{n\\ge 0}\\overline p(n^2)x^n\\in\\mathbb{Q}[[x]].$$\nIn particular $G(0)=\\overline p(0)=1$, so $G(x)$ is invertible.",
+      "id": "square-series-and-unit",
+      "lean_fragment": "noncomputable def HannaA219431.G : PowerSeries ℚ :=\n  mk fun n => HannaA219431.pbar (n ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $m$, define\n$$a(m)=[x^m]\\frac{xG'(x)}{G(x)}.$$\nThis is OEIS A219431, with offset $1$.",
+      "id": "normalized-logarithmic-coefficient",
+      "lean_fragment": "noncomputable def HannaA219431.logDerivative : PowerSeries ℚ :=\n  X * derivative (R := ℚ) HannaA219431.G * HannaA219431.G⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that every coefficient $a(m)$ with $m\\ge 1$ is an integer and satisfies",
+      "id": "positive-indices-and-integrality",
+      "lean_fragment": "∀ m : ℕ, 1 ≤ m → ∃ z : ℤ, coeff m HannaA219431.logDerivative = z ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a(2n+1)\\equiv 2\\pmod 4$ for every integer $n\\ge 0$",
+      "id": "odd-index-congruence",
+      "lean_fragment": "(Odd m → z ≡ 2 [ZMOD 4])",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a(2n)\\equiv 0\\pmod 4$ for every integer $n\\ge 1$",
+      "id": "even-index-congruence",
+      "lean_fragment": "(Even m → z ≡ 0 [ZMOD 4])",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-82ff5cbde3e6b8d25f5a00b2ad92bd5002bd9dcd",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for integrality in every positive degree and the exact residues two in odd degrees and zero in even degrees, all modulo four.",
+      "credit": "OEIS A219431 credits Paul D. Hanna in an entry dated November 19, 2012, and records both residue assertions as a conjecture. The pinned proof of the full target is by TrureTuring.",
+      "motivation": "The sequence comes from applying the normalized formal logarithmic derivative to the generating series whose nth coefficient counts overpartitions of n squared.",
+      "statement": "Prove that every coefficient $a(m)$ with $m\\ge 1$ is an integer and satisfies\n$$a(m)\\equiv\\begin{cases}2\\pmod 4,&m\\text{ odd},\\\\0\\pmod 4,&m\\text{ even}.\\end{cases}$$\nEquivalently, the two congruences in Hanna's conjecture are $a(2n+1)\\equiv 2\\pmod 4$ for every integer $n\\ge 0$ and $a(2n)\\equiv 0\\pmod 4$ for every integer $n\\ge 1$.",
+      "title": "Hanna’s OEIS A219431 conjecture on square-indexed overpartition logarithmic coefficients modulo four"
+    },
+    "zh": {
+      "contribution": "目标要求所有正次数的系数都是整数，并确定其模四余数为奇次数时取二、偶次数时取零。",
+      "credit": "OEIS A219431 的 AUTHOR 栏署名 Paul D. Hanna，条目日期为 2012 年 11 月 19 日。原猜想见 COMMENTS，完整形式化证明由 TrureTuring 提供。",
+      "motivation": "将平方指标处的超分拆数依次作为形式幂级数的系数，再取乘以变量的对数导数，即得到 OEIS A219431 的系数。",
+      "statement": "证明对每个整数 $m\\ge 1$，系数 $a(m)$ 均为整数，且满足\n$$a(m)\\equiv\\begin{cases}2\\pmod 4,&m\\text{ 为奇数},\\\\0\\pmod 4,&m\\text{ 为偶数}.\\end{cases}$$\n等价地，Hanna 的猜想中的两条同余式是：对每个整数 $n\\ge 0$，有 $a(2n+1)\\equiv 2\\pmod 4$；对每个整数 $n\\ge 1$，有 $a(2n)\\equiv 0\\pmod 4$。",
+      "title": "Hanna 的 OEIS A219431 猜想：平方数超分拆生成函数的对数导数模四同余"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111025-E0AC-HannaA219431OverpartitionLogDerivativeModFour",
+  "review_scope": {
+    "boundary_cases": "At n=0 the square series has coefficient one by the empty product. Degree zero is omitted from the positive-degree claim, which starts at one for odd and two for even.",
+    "correspondence": {
+      "conclusion": "At each positive degree an integer equals the rational coefficient and has residue two for odd degree or zero for even degree modulo four.",
+      "correspondence": "The source parametrizations 2n+1 with n≥0 and 2n with n≥1 coincide with Lean’s odd and even branches under the positive-degree guard.",
+      "definitions": "The Euler product counts ordinary overpartitions, G places the square-sampled counts at unsquared degrees, and the normalized logarithmic derivative supplies the target coefficient.",
+      "hypotheses": "The theorem applies exactly to positive natural degrees. The denominator G is a unit by construction and the target requires integrality as a conclusion.",
+      "reviewer": "site-review-r0dH_wr6-JpV4Oxp-DrT9bE7JqgCZVeOgaiqFYnKu68",
+      "scope": "This is the two-part fixed square-index mod-four conjecture. The archive separately records arbitrary positive-square sampling and modulo eight.",
+      "source_statement": "OEIS A219431 COMMENTS states both congruences. NAME, OFFSET and EXAMPLE fix their sequence and index range."
+    },
+    "dependencies": "The coefficient-wise Euler product and the formal series unit criterion justify the definitions. The later TrureTuring result is proof evidence for the same target.",
+    "domains": "Natural numbers index coefficients. The series and its derivative are formed over the rationals, and the congruences are asserted in the integers.",
+    "nonvacuity": "Both branches apply, at least at degrees one and two. The two source terms 2 and 24 illustrate the corresponding residues.",
+    "preparer": "site-publication-82ff5cbde3e6b8d25f5a00b2ad92bd5002bd9dcd",
+    "reviewer": "site-review-r0dH_wr6-JpV4Oxp-DrT9bE7JqgCZVeOgaiqFYnKu68",
+    "source_sha256": "789747bebcc8d855966adb06367d9c8096c353e76de4e3b7a4f2b6ee1803b063",
+    "target_digest": "192810d4df71cb1a65024db360f1a3492ec7c65f3cbf0489c22e80c451eba784"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A219431, COMMENTS, “Conjecture: a(2*n+1) == 2 (mod 4), a(2*n) == 0 (mod 4).” NAME, OFFSET (1,1), and EXAMPLE specify the sequence. AUTHOR credits Paul D. Hanna, November 19, 2012.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is credited in the OEIS entry dated November 19, 2012. The entry states both congruences as a conjecture. The exact conjecture insertion date is unverified. The TrureTuring team proves both congruences and integrality in the fixed declaration D5.S3.Combinatorics.Partitions.OverpartitionSquareLogDerivativeModFour.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "82ff5cbde3e6b8d25f5a00b2ad92bd5002bd9dcd",
+    "sha256": "789747bebcc8d855966adb06367d9c8096c353e76de4e3b7a4f2b6ee1803b063"
+  },
+  "source_digest": "789747bebcc8d855966adb06367d9c8096c353e76de4e3b7a4f2b6ee1803b063",
+  "sources": {
+    "README.md": {
+      "sha256": "789747bebcc8d855966adb06367d9c8096c353e76de4e3b7a4f2b6ee1803b063"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\nnoncomputable def HannaA219431.pbar (m : ℕ) : ℚ :=\n  coeff m (∏ k ∈ Finset.Icc 1 m, (1 + X ^ k) * ((1 : PowerSeries ℚ) - X ^ k)⁻¹)\n\nnoncomputable def HannaA219431.G : PowerSeries ℚ :=\n  mk fun n => HannaA219431.pbar (n ^ 2)\n\nnoncomputable def HannaA219431.logDerivative : PowerSeries ℚ :=\n  X * derivative (R := ℚ) HannaA219431.G * HannaA219431.G⁻¹\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 1 ≤ m → ∃ z : ℤ, coeff m HannaA219431.logDerivative = z ∧\n    (Odd m → z ≡ 2 [ZMOD 4]) ∧ (Even m → z ≡ 0 [ZMOD 4])\n",
+    "state": "preparing",
+    "target_digest": "192810d4df71cb1a65024db360f1a3492ec7c65f3cbf0489c22e80c451eba784"
+  },
+  "target_id": "proposition"
+}
