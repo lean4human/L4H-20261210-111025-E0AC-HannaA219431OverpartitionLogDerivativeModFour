@@ -24,6 +24,30 @@
           "value": "该猜想确定了平方数超分拆生成函数的对数导数在每个正次数上的系数模四余数，将超分拆的组合结构与形式幂级数的算术性质联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=0 the square series has coefficient one by the empty product. Degree zero is omitted from the positive-degree claim, which starts at one for odd and two for even.",
+        "correspondence": {
+          "conclusion": "At each positive degree an integer equals the rational coefficient and has residue two for odd degree or zero for even degree modulo four.",
+          "correspondence": "The source parametrizations 2n+1 with n≥0 and 2n with n≥1 coincide with Lean’s odd and even branches under the positive-degree guard.",
+          "definitions": "The Euler product counts ordinary overpartitions, G places the square-sampled counts at unsquared degrees, and the normalized logarithmic derivative supplies the target coefficient.",
+          "hypotheses": "The theorem applies exactly to positive natural degrees. The denominator G is a unit by construction and the target requires integrality as a conclusion.",
+          "reviewer": "site-review-r0dH_wr6-JpV4Oxp-DrT9bE7JqgCZVeOgaiqFYnKu68",
+          "scope": "This is the two-part fixed square-index mod-four conjecture. The archive separately records arbitrary positive-square sampling and modulo eight.",
+          "source_statement": "OEIS A219431 COMMENTS states both congruences. NAME, OFFSET and EXAMPLE fix their sequence and index range."
+        },
+        "dependencies": "The coefficient-wise Euler product and the formal series unit criterion justify the definitions. The later TrureTuring result is proof evidence for the same target.",
+        "domains": "Natural numbers index coefficients. The series and its derivative are formed over the rationals, and the congruences are asserted in the integers.",
+        "evidence": {
+          "audit_sha256": "fecec0857a1fc48912701cc9c62405884720533305e8447a775b2d1fa78ee197",
+          "owner_pull_request": 1,
+          "proposal_sha256": "abf847344862c72307806ddfa8c12a85d2c9a184ff31d4ba1b90130fef341744"
+        },
+        "nonvacuity": "Both branches apply, at least at degrees one and two. The two source terms 2 and 24 illustrate the corresponding residues.",
+        "preparer": "site-publication-82ff5cbde3e6b8d25f5a00b2ad92bd5002bd9dcd",
+        "reviewer": "site-review-r0dH_wr6-JpV4Oxp-DrT9bE7JqgCZVeOgaiqFYnKu68",
+        "source_sha256": "789747bebcc8d855966adb06367d9c8096c353e76de4e3b7a4f2b6ee1803b063",
+        "target_digest": "192810d4df71cb1a65024db360f1a3492ec7c65f3cbf0489c22e80c451eba784"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "82ff5cbde3e6b8d25f5a00b2ad92bd5002bd9dcd",
         "sha256": "789747bebcc8d855966adb06367d9c8096c353e76de4e3b7a4f2b6ee1803b063"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "192810d4df71cb1a65024db360f1a3492ec7c65f3cbf0489c22e80c451eba784"
     }
   }
